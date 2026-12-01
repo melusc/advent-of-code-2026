@@ -1,4 +1,3 @@
-#!
 # This file is part of advent-of-code-2026. It contains solutions
 # to adventofcode.com's 2026 problems.
 # Copyright (C) 2026, Luca Schnellmann <oss@lusc.ch>
@@ -18,27 +17,27 @@
 
 from pathlib import Path
 
-input = Path(__file__).parent / 'input'
+input = Path(__file__).parent / "input"
 
 counts = {}
 
 
-with input.open('r') as f:
-	for line in f:
-		line = int(line.strip())
-		if line in counts:
-			counts[line] += 1
-		else:
-			counts[line] = 1
+with input.open("r") as f:
+    for line in f:
+        line = int(line.strip())
+        if line in counts:
+            counts[line] += 1
+        else:
+            counts[line] = 1
 
 counts_top = sorted(counts.items(), key=lambda item: item[1], reverse=True)
 res = 1
-for i in range(0, 3):
-	res *= counts_top[i][0]
+for i in range(3):
+    res *= counts_top[i][0]
 
 print("1:", res)
 
 res = 1
 for i in range(-3, 0):
-	res *= counts_top[i][0]
+    res *= counts_top[i][0]
 print("2:", res)
