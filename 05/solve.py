@@ -115,9 +115,9 @@ def apply_button(n: np.uint64, button: Button) -> np.uint64:
 
 
 def buttons_bfs(buttons: list[Button]):
-    seen_any: set[np.uint64] = set()
+    seen_any: set[np.uint64] = set({np.uint64(0)})
 
-    seen_depth_3: set[np.uint64] = set()
+    seen_depth_3: set[np.uint64] = set({np.uint64(0)})
 
     queue: Queue[tuple[np.uint64, int]] = Queue()
     queue.put((np.uint64(0), 0))
@@ -128,15 +128,11 @@ def buttons_bfs(buttons: list[Button]):
         for button in buttons:
             n_next = apply_button(n, button)
 
-            if depth == 2:
+            if depth < 3:
                 seen_depth_3.add(n_next)
 
-            if (
-                depth >= 3 and 0 <= n_next <= 9999 and n_next not in seen_any
-            ) or depth < 3:
+            if 0 <= n_next <= 9999 and n_next not in seen_any:
                 queue.put((n_next, depth + 1))
-
-            if 0 <= n_next <= 9999:
                 seen_any.add(n_next)
 
     return seen_any, seen_depth_3
