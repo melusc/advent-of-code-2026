@@ -109,7 +109,7 @@ def apply_button(n: np.uint64, button: Button) -> np.uint64:
             if button.type == SpecialButton.Type.bksp:
                 return n // 10
 
-            return np.uint64(np.base_repr(n, base=8))  # ty: ignore[invalid-argument-type]
+            return np.uint64(np.base_repr(int(n), base=8))
 
     assert_never(button)
 
